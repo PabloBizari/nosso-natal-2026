@@ -116,7 +116,7 @@ h2{font-size:2.2rem;margin-bottom:16px;color:var(--accent)}
   position:relative;
   width:100%;
   max-width:500px;
-  aspect-ratio: 10 / 15.5; /* Altura extra para afastar a estrela das bolinhas */
+  aspect-ratio: 10 / 15.5;
   margin:0 auto;
   display:flex;
   justify-content:center;
@@ -130,19 +130,16 @@ h2{font-size:2.2rem;margin-bottom:16px;color:var(--accent)}
   filter:drop-shadow(0 14px 25px rgba(0,0,0,.55));
 }
 
-/* ESTRELA MAIOR E MAIS ACIMA, COM OS ROSTOS NO CENTRO EXATO */
+/* ESTRELA COM ROSTOS CENTRALIZADOS */
 .star-peak{
   position:absolute;
-  top: -1%; /* Subida para criar respiro das bolinhas */
+  top: -1%;
   left: 50%;
   transform: translateX(-50%);
   width: clamp(185px, 52vw, 230px);
   height: clamp(185px, 52vw, 230px);
   z-index:35;
   cursor:pointer;
-  display:flex;
-  align-items:center;
-  justify-content:center;
   filter:drop-shadow(0 0 22px rgba(255,233,168,.95));
   animation:brilhoEstrela 2.5s infinite ease-in-out;
   transition:transform .3s ease;
@@ -153,26 +150,30 @@ h2{font-size:2.2rem;margin-bottom:16px;color:var(--accent)}
   50%{filter:drop-shadow(0 0 32px rgba(255,210,74,1))}
 }
 .star-shape{
+  position:relative;
   width:100%;
   height:100%;
   clip-path: polygon(50% 0%, 61% 32%, 98% 32%, 68% 54%, 79% 88%, 50% 68%, 21% 88%, 32% 54%, 2% 32%, 39% 32%);
   background:linear-gradient(135deg,#fff,#ffe9a8 35%,#ffd24a 70%,#d97706);
-  padding:6px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
 }
-.star-shape img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  /* Centraliza perfeitamente os rostos de Pablo e Sophia no miolo da estrela */
-  object-position: 52% 21%;
+.star-photo{
+  position:absolute;
+  inset:6px;
+  overflow:hidden;
+  background:#111;
   clip-path: polygon(50% 0%, 61% 32%, 98% 32%, 68% 54%, 79% 88%, 50% 68%, 21% 88%, 32% 54%, 2% 32%, 39% 32%);
+}
+.star-photo img{
+  position:absolute;
+  width:150%;
+  height:auto;
+  left:-20.5%;
+  top:1%;
+  max-width:none;
   display:block;
 }
 
-/* BOLINHAS PRENDIDAS DENTRO DOS GALHOS COM ESPAÇAMENTO HARMÔNICO */
+/* BOLINHAS PRENDIDAS DENTRO DOS GALHOS */
 .branch-ornament{
   position:absolute;
   z-index:30;
@@ -211,7 +212,6 @@ body.tema-roxo .ornament-sphere{
   width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;
 }
 
-/* COORDENADAS PROPORCIONAIS - BASTANTE RESPIRO ABAIXO DA ESTRELA */
 .pos-1{ top: 33%; left: 23%; animation-delay: 0.2s; }
 .pos-2{ top: 34%; right: 23%; animation-delay: 1.1s; }
 .pos-3{ top: 52%; left: 17%; animation-delay: 0.7s; }
@@ -356,13 +356,12 @@ footer{text-align:center;opacity:.85;font-size:.95rem}
     </div>
   </section>
 
-  <!-- NOSSOS MOMENTOS: ÁRVORE TOTALMENTE RESPONSIVA -->
+  <!-- NOSSOS MOMENTOS -->
   <section class="reveal">
     <h2>Nossos Momentos</h2>
     <div class="card" style="padding:16px 8px 26px">
       <div class="real-tree-stage">
         
-        <!-- SVG ILUSTRAÇÃO: PINHEIRO CHEIO, VIBRANTE E DENSO -->
         <svg class="real-tree-svg" viewBox="0 0 500 740" preserveAspectRatio="xMidYMid meet">
           <defs>
             <linearGradient id="trunk3D" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -390,34 +389,30 @@ footer{text-align:center;opacity:.85;font-size:.95rem}
             </linearGradient>
           </defs>
 
-          <!-- Sombra e Tronco Robusto -->
           <ellipse cx="250" cy="710" rx="130" ry="18" fill="rgba(0,0,0,0.45)"/>
           <rect x="218" y="600" width="64" height="110" rx="10" fill="url(#trunk3D)" stroke="#1a0904" stroke-width="2.5"/>
 
-          <!-- CAMADA 4 (Base ampla e cheia) -->
           <path d="M40,620 C110,595 140,545 90,500 C150,510 180,500 250,470 C320,500 350,510 410,500 C360,545 390,595 460,620 C390,650 320,640 250,630 C180,640 110,650 40,620 Z" fill="url(#layerDark)"/>
           <path d="M85,570 Q250,625 415,570" fill="none" stroke="rgba(255,233,168,.65)" stroke-width="3" stroke-dasharray="3,16"/>
 
-          <!-- CAMADA 3 (Meio inferior) -->
           <path d="M80,495 C135,470 160,425 120,380 C175,395 205,385 250,360 C295,385 325,395 380,380 C340,425 365,470 420,495 C365,520 310,510 250,500 C190,510 135,520 80,495 Z" fill="url(#layerMid)"/>
           <path d="M120,450 Q250,500 380,450" fill="none" stroke="rgba(255,233,168,.75)" stroke-width="3" stroke-dasharray="3,14"/>
 
-          <!-- CAMADA 2 (Meio superior) -->
           <path d="M115,380 C160,355 180,315 145,275 C190,288 215,280 250,255 C285,280 310,288 355,275 C320,315 340,355 385,380 C340,400 295,392 250,384 C205,392 160,400 115,380 Z" fill="url(#layerLight)"/>
           <path d="M150,335 Q250,380 350,335" fill="none" stroke="rgba(255,233,168,.85)" stroke-width="2.5" stroke-dasharray="2,12"/>
 
-          <!-- CAMADA 1 (Copo do topo) -->
           <path d="M155,265 C190,245 205,210 185,175 C215,185 230,178 250,145 C270,178 285,185 315,175 C295,210 310,245 345,265 C310,280 280,275 250,268 C220,275 190,280 155,265 Z" fill="url(#layerTop)"/>
         </svg>
 
-        <!-- A ESTRELA BEM GRANDE NO TOPO (COM ENQUADRAMENTO EXATO NOS ROSTOS) -->
+        <!-- ESTRELA: FOTO POSICIONADA MANUALMENTE PARA CENTRALIZAR OS ROSTOS -->
         <div class="star-peak" data-full="Em pé festa (principal).jpeg" title="Nossa Estrela ❤️ (Toque para ver)">
           <div class="star-shape">
-            <img src="Em pé festa (principal).jpeg" alt="Nós dois na festa" loading="lazy">
+            <div class="star-photo">
+              <img src="Em pé festa (principal).jpeg" alt="Nós dois na festa">
+            </div>
           </div>
         </div>
 
-        <!-- AS 5 BOLINHAS ENCAIXADAS PERFEITAMENTE NOS GALHOS -->
         <div class="branch-ornament pos-1" data-full="sentado na festa.jpeg">
           <div class="ornament-wire"></div>
           <div class="ornament-hook"></div>
@@ -485,7 +480,6 @@ footer{text-align:center;opacity:.85;font-size:.95rem}
 const $ = id => document.getElementById(id);
 const inicio = new Date(2026, 10, 28, 0, 0, 0);
 
-/* CONTADOR */
 function atualizar(){
   const agora = new Date();
   const diff = Math.max(0, agora - inicio);
@@ -518,7 +512,6 @@ function proxAniv(dia, mes){
 $("anivPablo").textContent = proxAniv(19, 6);
 $("anivSophia").textContent = proxAniv(13, 9);
 
-/* MENSAGENS */
 const mensagens = [
   "Você transformou meus dias comuns em histórias especiais.",
   "Meu melhor presente de Natal é ter você ao meu lado.",
@@ -546,7 +539,6 @@ $("btnMsg").onclick = ()=>{
   timer = setInterval(()=>{ mi=(mi+1)%mensagens.length; mostrar(mi); },6000);
 };
 
-/* ZOOM / LIGHTBOX */
 const lb = $("lightbox");
 document.querySelectorAll(".star-peak, .branch-ornament, .passo-img").forEach(el=>{
   el.onclick = ()=>{
@@ -558,13 +550,9 @@ document.querySelectorAll(".star-peak, .branch-ornament, .passo-img").forEach(el
 });
 lb.onclick = ()=>lb.classList.remove("on");
 
-/* LUZES */
 const luzes = $("luzes");
 for(let i=0;i<Math.ceil(innerWidth/36);i++) luzes.appendChild(document.createElement("span"));
 
-/* ==========================================================
-   SISTEMA DE PARTÍCULAS: FLOCOS DE NEVE OU BARRAS DE CHOCOLATE DELICADAS
-   ========================================================== */
 const cv = $("particulas"), ctx = cv.getContext("2d");
 let W,H,particulas=[];
 let modoRoxo = false;
@@ -638,7 +626,6 @@ function desenhaParticulas(){
 }
 desenhaParticulas();
 
-/* ALTERNANCIA DE TEMA */
 const btnTheme = $("btnTheme");
 btnTheme.onclick = ()=>{
   modoRoxo = !modoRoxo;
