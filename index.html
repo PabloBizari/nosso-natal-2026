@@ -110,13 +110,13 @@ h2{font-size:2.2rem;margin-bottom:16px;color:var(--accent)}
 .video-legenda{margin-top:10px;font-size:.95rem;opacity:.9}
 
 /* =========================================================
-   ÁRVORE DE NATAL DE VERDADE (PINHEIRO COM FOTOS NOS GALHOS)
+   ÁRVORE DE NATAL GRANDE, REALISTA E COM ENCAIXE PERFEITO
    ========================================================= */
 .real-tree-stage{
   position:relative;
   width:100%;
-  max-width:480px;
-  height:580px;
+  max-width:540px;
+  height:740px;
   margin:0 auto;
   display:flex;
   justify-content:center;
@@ -127,36 +127,37 @@ h2{font-size:2.2rem;margin-bottom:16px;color:var(--accent)}
   width:100%;
   height:100%;
   pointer-events:none;
-  filter:drop-shadow(0 15px 25px rgba(0,0,0,.55));
+  filter:drop-shadow(0 18px 30px rgba(0,0,0,.6));
 }
-/* Estrela no topo em formato de estrela */
+
+/* ESTRELA GRANDE NO TOPO */
 .star-peak{
   position:absolute;
-  top:2px;
+  top:10px;
   left:50%;
   transform:translateX(-50%);
-  width:120px;
-  height:120px;
-  z-index:30;
+  width:190px;
+  height:190px;
+  z-index:35;
   cursor:pointer;
   display:flex;
   align-items:center;
   justify-content:center;
-  filter:drop-shadow(0 0 16px rgba(255,233,168,.95));
+  filter:drop-shadow(0 0 24px rgba(255,233,168,.95));
   animation:brilhoEstrela 2.5s infinite ease-in-out;
   transition:transform .3s ease;
 }
-.star-peak:active{transform:translateX(-50%) scale(1.08)}
+.star-peak:active{transform:translateX(-50%) scale(1.06)}
 @keyframes brilhoEstrela{
-  0%,100%{filter:drop-shadow(0 0 14px rgba(255,233,168,.85))}
-  50%{filter:drop-shadow(0 0 28px rgba(255,210,74,1))}
+  0%,100%{filter:drop-shadow(0 0 18px rgba(255,233,168,.85))}
+  50%{filter:drop-shadow(0 0 35px rgba(255,210,74,1))}
 }
 .star-shape{
   width:100%;
   height:100%;
-  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
-  background:linear-gradient(135deg,#ffe9a8,#ffd24a,#f59e0b);
-  padding:5px;
+  clip-path: polygon(50% 0%, 61% 32%, 98% 32%, 68% 54%, 79% 88%, 50% 68%, 21% 88%, 32% 54%, 2% 32%, 39% 32%);
+  background:linear-gradient(135deg,#fff,#ffe9a8 35%,#ffd24a 70%,#d97706);
+  padding:7px;
   display:flex;
   align-items:center;
   justify-content:center;
@@ -165,14 +166,14 @@ h2{font-size:2.2rem;margin-bottom:16px;color:var(--accent)}
   width:100%;
   height:100%;
   object-fit:cover;
-  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  clip-path: polygon(50% 0%, 61% 32%, 98% 32%, 68% 54%, 79% 88%, 50% 68%, 21% 88%, 32% 54%, 2% 32%, 39% 32%);
   display:block;
 }
 
-/* Bolinhas posicionadas nos galhos da árvore */
+/* BOLINHAS PRENDIDAS DENTRO DOS GALHOS */
 .branch-ornament{
   position:absolute;
-  z-index:25;
+  z-index:30;
   cursor:pointer;
   display:flex;
   flex-direction:column;
@@ -184,8 +185,8 @@ h2{font-size:2.2rem;margin-bottom:16px;color:var(--accent)}
 .branch-ornament:active{transform:scale(1.1)}
 .ornament-wire{
   width:2px;
-  height:14px;
-  background:linear-gradient(to bottom,rgba(255,233,168,.4),var(--accent));
+  height:12px;
+  background:linear-gradient(to bottom,rgba(255,233,168,.6),var(--accent));
 }
 .ornament-hook{
   width:12px;height:5px;
@@ -193,26 +194,26 @@ h2{font-size:2.2rem;margin-bottom:16px;color:var(--accent)}
   border-radius:3px 3px 1px 1px;
 }
 .ornament-sphere{
-  width:84px;height:84px;
+  width:94px;height:94px;
   border-radius:50%;
   padding:3px;
-  background:radial-gradient(circle at 30% 30%, #fff, rgba(255,210,74,.9), #b45309);
-  box-shadow:0 8px 16px rgba(0,0,0,.5), inset -2px -2px 6px rgba(0,0,0,.5);
+  background:radial-gradient(circle at 30% 30%, #fff, rgba(255,210,74,.95), #b45309);
+  box-shadow:0 8px 18px rgba(0,0,0,.55), inset -2px -2px 8px rgba(0,0,0,.5);
   overflow:hidden;
 }
 body.tema-roxo .ornament-sphere{
-  background:radial-gradient(circle at 30% 30%, #fff, rgba(232,121,249,.9), #581c87);
+  background:radial-gradient(circle at 30% 30%, #fff, rgba(232,121,249,.95), #581c87);
 }
 .ornament-sphere img{
   width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;
 }
 
-/* Posições exatas nos galhos */
-.pos-1{ top: 155px; left: 24%; animation-delay: 0.2s; }
-.pos-2{ top: 165px; right: 23%; animation-delay: 1.1s; }
-.pos-3{ top: 285px; left: 14%; animation-delay: 0.7s; }
-.pos-4{ top: 295px; right: 14%; animation-delay: 1.8s; }
-.pos-5{ top: 380px; left: 50%; transform: translateX(-50%); animation-delay: 1.4s; }
+/* Posições seguras e harmônicas DENTRO da copa da árvore */
+.pos-1{ top: 220px; left: 24%; animation-delay: 0.2s; }
+.pos-2{ top: 230px; right: 24%; animation-delay: 1.1s; }
+.pos-3{ top: 370px; left: 16%; animation-delay: 0.7s; }
+.pos-4{ top: 380px; right: 16%; animation-delay: 1.8s; }
+.pos-5{ top: 500px; left: 50%; transform: translateX(-50%); animation-delay: 1.4s; }
 
 @keyframes balancoBolinha{
   0%,100%{transform:rotate(-2.5deg)}
@@ -226,7 +227,7 @@ body.tema-roxo .ornament-sphere{
   50%{transform:translateX(-50%) rotate(2deg)}
 }
 .tree-caption-hint{
-  text-align:center;font-size:.9rem;opacity:.9;margin-top:14px;color:var(--accent);
+  text-align:center;font-size:.92rem;opacity:.92;margin-top:14px;color:var(--accent);
 }
 
 /* MENSAGENS */
@@ -352,69 +353,71 @@ footer{text-align:center;opacity:.85;font-size:.95rem}
     </div>
   </section>
 
-  <!-- NOSSOS MOMENTOS: ÁRVORE DE NATAL REAL COM PINHEIRO E GALHOS -->
+  <!-- NOSSOS MOMENTOS: ÁRVORE DE NATAL IMPONENTE -->
   <section class="reveal">
     <h2>Nossos Momentos</h2>
-    <div class="card" style="padding:16px 10px 24px">
+    <div class="card" style="padding:16px 8px 26px">
       <div class="real-tree-stage">
         
-        <!-- SVG ILUSTRAÇÃO DA ÁRVORE DE NATAL (PINHEIRO EM CAMADAS + TRONCO + LUZES) -->
-        <svg class="real-tree-svg" viewBox="0 0 400 520" preserveAspectRatio="xMidYMid meet">
+        <!-- SVG ILUSTRAÇÃO: PINHEIRO CHEIO, VIBRANTE E DENSO -->
+        <svg class="real-tree-svg" viewBox="0 0 500 700" preserveAspectRatio="xMidYMid meet">
           <defs>
-            <linearGradient id="trunkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#3d1e0f"/>
-              <stop offset="50%" stop-color="#5c2d18"/>
-              <stop offset="100%" stop-color="#2c1409"/>
+            <linearGradient id="trunk3D" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#2d1408"/>
+              <stop offset="35%" stop-color="#4a220f"/>
+              <stop offset="70%" stop-color="#6a351a"/>
+              <stop offset="100%" stop-color="#220e05"/>
             </linearGradient>
-            <linearGradient id="pineGrad1" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#1e5436"/>
-              <stop offset="100%" stop-color="#0f331f"/>
+
+            <linearGradient id="layerDark" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#144d2e"/>
+              <stop offset="100%" stop-color="#082b18"/>
             </linearGradient>
-            <linearGradient id="pineGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#286b46"/>
-              <stop offset="100%" stop-color="#144228"/>
+            <linearGradient id="layerMid" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#1f693f"/>
+              <stop offset="100%" stop-color="#0e3f24"/>
             </linearGradient>
-            <linearGradient id="pineGrad3" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#317a51"/>
-              <stop offset="100%" stop-color="#184f30"/>
+            <linearGradient id="layerLight" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#2b8250"/>
+              <stop offset="100%" stop-color="#165130"/>
             </linearGradient>
-            <radialGradient id="garlandGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#ffe9a8" stop-opacity="1"/>
-              <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
-            </radialGradient>
+            <linearGradient id="layerTop" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#36965e"/>
+              <stop offset="100%" stop-color="#1a613a"/>
+            </linearGradient>
           </defs>
 
-          <!-- Tronco da Árvore -->
-          <rect x="175" y="440" width="50" height="70" rx="6" fill="url(#trunkGrad)" stroke="#220e06" stroke-width="2"/>
-          <ellipse cx="200" cy="510" rx="90" ry="12" fill="rgba(0,0,0,0.35)"/>
+          <!-- Sombra e Tronco Robusto -->
+          <ellipse cx="250" cy="670" rx="130" ry="18" fill="rgba(0,0,0,0.45)"/>
+          <rect x="218" y="560" width="64" height="110" rx="10" fill="url(#trunk3D)" stroke="#1a0904" stroke-width="2.5"/>
 
-          <!-- Galhos Camada 3 (Inferior / Mais larga) -->
-          <path d="M70,445 C120,430 140,400 110,360 C150,370 170,365 200,345 C230,365 250,370 290,360 C260,400 280,430 330,445 C280,465 240,460 200,452 C160,460 120,465 70,445 Z" fill="url(#pineGrad1)"/>
-          
-          <!-- Festão de Luzes 3 -->
-          <path d="M100,400 Q200,445 300,400" fill="none" stroke="rgba(255,233,168,.5)" stroke-width="2.5" stroke-dasharray="2,14"/>
+          <!-- CAMADA 4 (Base ampla e cheia) -->
+          <path d="M40,580 C110,555 140,505 90,460 C150,470 180,460 250,430 C320,460 350,470 410,460 C360,505 390,555 460,580 C390,610 320,600 250,590 C180,600 110,610 40,580 Z" fill="url(#layerDark)"/>
+          <!-- Luzinhas na Camada 4 -->
+          <path d="M85,530 Q250,585 415,530" fill="none" stroke="rgba(255,233,168,.65)" stroke-width="3" stroke-dasharray="3,16"/>
 
-          <!-- Galhos Camada 2 (Meio) -->
-          <path d="M100,330 C140,315 160,285 130,250 C170,260 185,255 200,238 C215,255 230,260 270,250 C240,285 260,315 300,330 C260,348 230,342 200,336 C170,342 140,348 100,330 Z" fill="url(#pineGrad2)"/>
+          <!-- CAMADA 3 (Meio inferior) -->
+          <path d="M80,455 C135,430 160,385 120,340 C175,355 205,345 250,320 C295,345 325,355 380,340 C340,385 365,430 420,455 C365,480 310,470 250,460 C190,470 135,480 80,455 Z" fill="url(#layerMid)"/>
+          <!-- Luzinhas na Camada 3 -->
+          <path d="M120,410 Q250,460 380,410" fill="none" stroke="rgba(255,233,168,.75)" stroke-width="3" stroke-dasharray="3,14"/>
 
-          <!-- Festão de Luzes 2 -->
-          <path d="M130,285 Q200,325 270,285" fill="none" stroke="rgba(255,233,168,.6)" stroke-width="2.5" stroke-dasharray="2,12"/>
+          <!-- CAMADA 2 (Meio superior) -->
+          <path d="M115,340 C160,315 180,275 145,235 C190,248 215,240 250,215 C285,240 310,248 355,235 C320,275 340,315 385,340 C340,360 295,352 250,344 C205,352 160,360 115,340 Z" fill="url(#layerLight)"/>
+          <!-- Luzinhas na Camada 2 -->
+          <path d="M150,295 Q250,340 350,295" fill="none" stroke="rgba(255,233,168,.85)" stroke-width="2.5" stroke-dasharray="2,12"/>
 
-          <!-- Galhos Camada 1 (Topo) -->
-          <path d="M135,215 C165,200 180,170 160,135 C185,145 195,140 200,105 C205,140 215,145 240,135 C220,170 235,200 265,215 C240,228 220,224 200,218 C180,224 160,228 135,215 Z" fill="url(#pineGrad3)"/>
-
-          <!-- Festão de Luzes 1 -->
-          <path d="M158,175 Q200,205 242,175" fill="none" stroke="rgba(255,233,168,.7)" stroke-width="2" stroke-dasharray="2,10"/>
+          <!-- CAMADA 1 (Copo do topo) -->
+          <path d="M155,225 C190,205 205,170 185,135 C215,145 230,138 250,105 C270,138 285,145 315,135 C295,170 310,205 345,225 C310,240 280,235 250,228 C220,235 190,240 155,225 Z" fill="url(#layerTop)"/>
         </svg>
 
-        <!-- ESTRELA NO TOPO COM A FOTO EM FORMATO DE ESTRELA -->
+        <!-- A ESTRELA BEM GRANDE NO TOPO -->
         <div class="star-peak" data-full="Em pé festa (principal).jpeg" title="Nossa Estrela ❤️ (Toque para ver)">
           <div class="star-shape">
             <img src="Em pé festa (principal).jpeg" alt="Nós dois na festa" loading="lazy">
           </div>
         </div>
 
-        <!-- BOLINHAS PENDURADAS NOS GALHOS DA ÁRVORE -->
+        <!-- AS 5 BOLINHAS ENCAIXADAS PERFEITAMENTE NOS GALHOS -->
         <div class="branch-ornament pos-1" data-full="sentado na festa.jpeg">
           <div class="ornament-wire"></div>
           <div class="ornament-hook"></div>
@@ -560,7 +563,7 @@ const luzes = $("luzes");
 for(let i=0;i<Math.ceil(innerWidth/36);i++) luzes.appendChild(document.createElement("span"));
 
 /* ==========================================================
-   PARTÍCULAS: FLOCOS DE NEVE OU TABLETES DE BARRA DE CHOCOLATE
+   SISTEMA DE PARTÍCULAS: FLOCOS DE NEVE OU BARRAS DE CHOCOLATE
    ========================================================== */
 const cv = $("particulas"), ctx = cv.getContext("2d");
 let W,H,particulas=[];
@@ -570,7 +573,8 @@ function ajustar(){
   const dpr = Math.min(devicePixelRatio||1,2);
   W = cv.width = innerWidth*dpr; H = cv.height = innerHeight*dpr;
   cv.style.width = innerWidth+"px"; cv.style.height = innerHeight+"px";
-  const qtd = innerWidth<600 ? 45 : 85;
+  // Quantidade reduzida para não poluir nem parecer confete
+  const qtd = innerWidth<600 ? 24 : 42;
   particulas = Array.from({length:qtd},()=>criarParticula(dpr));
 }
 
@@ -578,12 +582,12 @@ function criarParticula(dpr){
   return {
     x: Math.random()*W,
     y: Math.random()*H,
-    w: (Math.random()*10 + 12)*dpr,  // largura do tablete
-    h: (Math.random()*7 + 9)*dpr,   // altura do tablete
-    r: (Math.random()*2.8 + 1.2)*dpr, // raio para a neve
-    v: (Math.random()*1.1 + 0.6)*dpr, // velocidade
-    rot: Math.random()*Math.PI*2,     // rotação
-    vRot: (Math.random() - 0.5)*0.03, // giro suave
+    w: (Math.random()*12 + 28)*dpr,    // Tablete grande e bem visível
+    h: (Math.random()*8 + 19)*dpr,
+    r: (Math.random()*2.8 + 1.2)*dpr,  // Para a neve
+    v: (Math.random()*0.8 + 0.55)*dpr, // Queda suave e relaxante
+    rot: Math.random()*Math.PI*2,
+    vRot: (Math.random() - 0.5)*0.015, // Giro lento realista
     o: Math.random()*Math.PI*2,
     tipoChoc: Math.random() > 0.4 ? 'aoLeite' : 'meioAmargo'
   };
@@ -593,38 +597,47 @@ addEventListener("resize",ajustar); ajustar();
 function desenhaParticulas(){
   ctx.clearRect(0,0,W,H);
   for(const p of particulas){
-    p.y += p.v; p.o += 0.02; p.x += Math.sin(p.o)*0.5;
+    p.y += p.v; p.o += 0.018; p.x += Math.sin(p.o)*0.45;
     p.rot += p.vRot;
-    if(p.y > H + 20){ p.y = -20; p.x = Math.random()*W; }
+    if(p.y > H + 40){ p.y = -40; p.x = Math.random()*W; }
 
     if(!modoRoxo){
-      // Flocos de Neve Brancos (Tema Natalino)
+      // Neve clássica
       ctx.fillStyle = "rgba(255,255,255,0.88)";
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
       ctx.fill();
     } else {
-      // Tablete de Barra de Chocolate 3D (Modo Sophia)
+      // Pedaço nítido de Barra de Chocolate com Borda e Relevo
       ctx.save();
       ctx.translate(p.x, p.y);
       ctx.rotate(p.rot);
 
       const bw = p.w, bh = p.h;
-      const baseCor = p.tipoChoc === 'aoLeite' ? '#4a2211' : '#301308';
-      const topoCor = p.tipoChoc === 'aoLeite' ? '#6e3820' : '#451d0e';
-      const brilhoCor = p.tipoChoc === 'aoLeite' ? '#8a482b' : '#5a2613';
+      const baseCor = p.tipoChoc === 'aoLeite' ? '#3d1c0e' : '#220b04';
+      const corpoCor = p.tipoChoc === 'aoLeite' ? '#5a2d18' : '#351408';
+      const topoCor = p.tipoChoc === 'aoLeite' ? '#783e23' : '#4a1e0d';
+      const brilhoCor = p.tipoChoc === 'aoLeite' ? '#995332' : '#612a14';
 
-      // Bloco principal da barra de chocolate
+      // Sombra projetada do chocolate
+      ctx.fillStyle = "rgba(0,0,0,0.22)";
+      ctx.fillRect(-bw/2 + 3, -bh/2 + 3, bw, bh);
+
+      // Base externa do tablete
       ctx.fillStyle = baseCor;
       ctx.fillRect(-bw/2, -bh/2, bw, bh);
 
-      // Relevo chanfrado do tablete de chocolate
-      ctx.fillStyle = topoCor;
+      // Corpo chanfrado do tablete de chocolate
+      ctx.fillStyle = corpoCor;
       ctx.fillRect(-bw/2 + 2, -bh/2 + 2, bw - 4, bh - 4);
 
-      // Brilho acetinado do chocolate no canto superior
+      // Relevo interno (o "gomilho" quadrado clássico do chocolate)
+      ctx.fillStyle = topoCor;
+      ctx.fillRect(-bw/2 + 5, -bh/2 + 4, bw - 10, bh - 8);
+
+      // Linha de reflexo / brilho do chocolate no topo
       ctx.fillStyle = brilhoCor;
-      ctx.fillRect(-bw/2 + 2, -bh/2 + 2, bw - 4, 2.5);
+      ctx.fillRect(-bw/2 + 5, -bh/2 + 4, bw - 10, 2.5);
 
       ctx.restore();
     }
